@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <meta name="description" content="Pirbi - aplikasi buku kas personal">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo_pirbi.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Pirbi Kas — Buku Kas Pirbi</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><div class="eyebrow">PIRBI KAS</div><h1>Pirbi kas</h1></div>
+      <button id="authBtn" class="button secondary">Masuk</button>
+    </header>
+
+    <section class="balance card">
+      <div class="eyebrow light">TOTAL SALDO</div>
+      <div id="balance" class="balance-value">Rp0</div>
+      <div class="summary">
+        <div><span>PEMASUKAN</span><strong id="income">Rp0</strong></div>
+        <div><span>PENGELUARAN</span><strong id="expense">Rp0</strong></div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button class="action income-action" id="addIncome"><span>＋</span> Pemasukan</button>
+      <button class="action expense-action" id="addExpense"><span>−</span> Pengeluaran</button>
+    </section>
+
+    <section class="card form-card" id="entryPanel" hidden>
+      <div class="section-heading"><h2 id="formTitle">Tambah transaksi</h2><button id="closeForm" class="icon-button" aria-label="Tutup">×</button></div>
+      <form id="transactionForm">
+        <label>Jumlah (Rp)<input id="amount" type="number" min="1" step="1" placeholder="Contoh: 50000" required></label>
+        <label>Keterangan<input id="note" maxlength="100" placeholder="Contoh: uang makan" required></label>
+        <label>Kategori<select id="category"><option>Kebutuhan</option><option>Makan</option><option>Transportasi</option><option>Tagihan</option><option>Gaji</option><option>Usaha</option><option>Hadiah</option><option>Lainnya</option></select></label>
+        <label>Tanggal<input id="date" type="date" required></label>
+        <button class="button primary" type="submit">Simpan transaksi</button>
+        <p id="formMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="transactions">
+      <div class="section-heading"><h2>Riwayat transaksi</h2><span id="transactionCount" class="muted">0 transaksi</span></div>
+      <input id="search" class="search" type="search" placeholder="Cari transaksi atau kategori…">
+      <div id="transactionList" class="transaction-list"><div class="empty">Belum ada transaksi. Tambahkan pemasukan atau pengeluaran pertama.</div></div>
+    </section>
+    <footer>KasKu · Catat dengan bijak, rencanakan dengan tenang.</footer>
+  </main>
+
+  <dialog id="authDialog">
+    <form method="dialog" class="dialog-close"><button class="icon-button" aria-label="Tutup">×</button></form>
+    <h2 id="authTitle">Masuk ke KasKu</h2>
+    <p class="muted">Akun diperlukan untuk menyimpan dan menyinkronkan data di cloud.</p>
+    <form id="authForm">
+      <label>Email<input id="email" type="email" autocomplete="email" required></label>
+      <label>Password<input id="password" type="password" minlength="8" autocomplete="current-password" required></label>
+      <button class="button primary" type="submit" id="authSubmit">Masuk</button>
+      <button class="button secondary" type="button" id="toggleAuth">Belum punya akun? Daftar</button>
+      <p id="authMessage" class="message" role="status"></p>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+<footer class="copyright">
+  © 2026 KasKu. All rights reserved.
+  <br>
+  Designed & Developed by Faclah
+</footer>
+</body>
+</html>
